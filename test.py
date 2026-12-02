@@ -12,6 +12,9 @@ def test_task_manager():
 
     manager.list_tasks()
 
+def test_process_user_input():
+    return
+
 def main():
     test_task_manager()
 
