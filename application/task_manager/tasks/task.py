@@ -23,9 +23,6 @@ class task:
     def get_updated_at(self) -> datetime:
         return self.__updatedAt
 
-    def __update_time(self) -> None:
-        self.__updatedAt = datetime.datetime.now()
-
     def update_task_status(self, status: str) -> None:
         self.__status = status
         self.__update_time()
@@ -36,3 +33,6 @@ class task:
 
     def __str__(self) -> str:
         return f"id: {self.__id}\ndescription: {self.__description}\nstatus: {self.__status}\ncreatedAt: {self.__createdAt}\nupdatedAt: {self.__updatedAt}"
+
+    def __update_time(self) -> None:
+            self.__updatedAt = datetime.datetime.now()
