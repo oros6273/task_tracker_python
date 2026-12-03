@@ -5,7 +5,7 @@ class task_manager:
         self.__task_list = []
 
     def add_task(self, description:str) -> None:
-        self.__task_list.append(task(len(self.__task_list),description))
+        self.__task_list.append(task(str(len(self.__task_list)),description))
 
     def update_task_description(self, id: str, new_description: str) -> None:
         specified_task = self.__get_task(id)
@@ -16,8 +16,8 @@ class task_manager:
         specified_task.update_task_status(new_status)
 
     def delete_task(self, id: str) -> None:
-        self.__get_task(id)
-        self.__task_list.remove(id)
+        specified_task = self.__get_task(id)
+        self.__task_list.remove(specified_task)
 
     def list_tasks(self) -> None:
         for task in self.__task_list:

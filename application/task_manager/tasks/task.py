@@ -2,7 +2,7 @@ import datetime
 
 class task:
     def __init__(self, id: str, description: str):
-        self.__id:int = id
+        self.__id:str = id
         self.__description:str = description
         self.__status:str = "todo"
         self.__createdAt = datetime.datetime.now()
