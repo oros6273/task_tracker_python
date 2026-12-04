@@ -21,8 +21,8 @@ class process():
         elif input_list[0] == "clear" and len(input_list) == 1:
             clear()
             return
-        elif input_list[0] == "pwd" and len(input_list) == 1:
-            pwd()
+        elif (input_list[0] == "get" and input_list[1] == "cd") and len(input_list) == 2:
+            print(pwd())
             return
         elif input_list[0] == "add" and len(input_list) > 1:
             processed_input_string = self.__process_list_into_string(input_list,1)
