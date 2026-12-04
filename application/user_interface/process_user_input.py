@@ -1,15 +1,22 @@
 from .os_commands import os_commands,clear,pwd
 from ..task_manager.manager import task_manager
+from file_system.manager import file_manager
 import re
 
 class process():
     def __init__(self):
         self.__commands = os_commands()
         self.__task_manager = task_manager()
+        self.__file_manager = file_manager()
+        if self.__file_manager.file_exists():
+            self.__task_manager.set_task_list(self.__file_manager.read_from_file())
 
     def process_input(self, input: str) -> None:
         input_list: list[str] = input.split(" ")
-        if (input_list[0] == "get" and input_list[1] == "system") and len(input_list) == 2:
+        if input_list[0] == "":
+            self.__file_manager.write_to_file(self.__task_manager.get_task_list())
+            return
+        elif (input_list[0] == "get" and input_list[1] == "system") and len(input_list) == 2:
             print(self.__commands.get_system())
             return
         elif input_list[0] == "clear" and len(input_list) == 1:
@@ -18,7 +25,7 @@ class process():
         elif input_list[0] == "pwd" and len(input_list) == 1:
             pwd()
             return
-        elif input_list[0] == "add" and len(input_list) > 2:
+        elif input_list[0] == "add" and len(input_list) > 1:
             processed_input_string = self.__process_list_into_string(input_list,1)
             if processed_input_string != "":
                 self.__task_manager.add_task(processed_input_string)
@@ -40,10 +47,9 @@ class process():
             match len(input_list):
                 case 2:
                     self.__task_manager.list_task_by_status(input_list[1])
-                    return
                 case 1:
                     self.__task_manager.list_tasks()
-                    return
+            return
         
         raise Exception("Not a valid input.")
 

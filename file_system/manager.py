@@ -7,7 +7,6 @@ class file_manager:
     def __init__(self, file_name:str = "tasks.json"):
         self.__current_directory = pwd()
         self.__file_name = file_name
-        self.__file_exists()
 
     def write_to_file(self, task_list: list[task]) -> None:
         with open(self.__file_name,"w") as f:
@@ -18,15 +17,17 @@ class file_manager:
             task_list:list[task] = json.load(f, object_hook=self.__decoder)
             return task_list
 
-    def __file_exists(self) -> bool:
+    def file_exists(self) -> bool:
+        event_code = None
         try:
-            subprocess.run([f"find {self.__current_directory} {self.__file_name}"])
+            event_code = subprocess.run([f"find {self.__current_directory} {self.__file_name}"],shell=True).returncode
         except Exception as e:
             pass
 
-        event_code = subprocess.check_output(["echo","$?"], shell=True)
         if event_code != 0:
             subprocess.run([f"touch {" ".join([self.__current_directory,self.__file_name])}"],shell=True)
+            return False
+        return True
 
     class __encoder(json.JSONEncoder):
         def default(self, obj):

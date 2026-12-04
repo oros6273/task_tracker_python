@@ -6,10 +6,10 @@ def start() -> None:
     clear()
     while True:
         user_input: str = input("task-cli ")
-        if user_input == "":
-            break
         try:
             process_input.process_input(user_input)
+            if user_input == "":
+                break
         except Exception as e:
             print(e)
     clear()
