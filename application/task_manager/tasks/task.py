@@ -1,5 +1,4 @@
 import datetime
-import json
 
 class task:
     def __init__(self, id: str, description: str, status:None|str=None, createdAt:None|str=None, updatedAt:None|str=None):

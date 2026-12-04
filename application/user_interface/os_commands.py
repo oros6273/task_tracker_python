@@ -2,15 +2,10 @@ import platform, subprocess
 
 current_operating_system = platform.system()
 
-class os_commands():
-    def __init__(self):
-        self.__current_operating_system = platform.system()
-
-    def get_system(self) -> str:
-        return self.__current_operating_system
+def get_system() -> str:
+    return current_operating_system
 
 def clear() -> None:
-    #current_operating_system = platform.system()
     if current_operating_system == "Linux":
         subprocess.run(["clear"])
     elif current_operating_system == "Windows":
