@@ -6,8 +6,8 @@ Steps:
 3. Run the commands provided below.
 
 Main commands:
-  *P.S. don't include parentheses*
-  Exiting the program = provide a empty string " "
+- *P.S. don't include parentheses*
+- Exiting the program = provide a empty string " "
   Adding tasks = add "..."
   Updating a task description = update (task id) "..."
   Marking a task as done = mark-done
