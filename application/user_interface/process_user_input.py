@@ -1,4 +1,4 @@
-from .os_commands import os_commands,clear
+from .os_commands import os_commands,clear,pwd
 from ..task_manager.manager import task_manager
 import re
 
@@ -14,6 +14,9 @@ class process():
             return
         elif input_list[0] == "clear" and len(input_list) == 1:
             clear()
+            return
+        elif input_list[0] == "pwd" and len(input_list) == 1:
+            pwd()
             return
         elif input_list[0] == "add" and len(input_list) > 2:
             processed_input_string = self.__process_list_into_string(input_list,1)

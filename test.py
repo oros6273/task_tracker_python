@@ -2,6 +2,9 @@ from application.task_manager.manager import task_manager
 #from application.task_manager.tasks.task import task
 import datetime
 from application.user_interface.process_user_input import process
+from file_system.manager import *
+from application.user_interface.os_commands import *
+import json
 
 def test_task_manager():
     manager = task_manager()
@@ -32,7 +35,20 @@ def test_process_user_input():
     print("")
     process_input.process_input("list in-progress")
 
+def test_file_manager():
+    manager = task_manager()
+    fileManager = file_manager()
+    manager.add_task("test1")
+    manager.add_task("test2")
+    manager.add_task("test3")
+    manager.add_task("test4")
+    manager.add_task("test5")
+
+    fileManager.write_to_file(manager.get_task_list())
+    fileManager.read_from_file()
+
 def main():
-    test_process_user_input()
+    test_file_manager()
+
 
 main()

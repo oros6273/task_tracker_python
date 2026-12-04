@@ -33,3 +33,9 @@ class task_manager:
             if task.get_id() == id:
                 return task
         raise Exception("Not a valid ID")
+
+    def get_task_list(self) -> list[task]:
+        return self.__task_list
+
+    def set_task_list(self, new_task_list) -> None:
+        self.__task_list = new_task_list
